@@ -49,7 +49,7 @@ class ContoBancario implements  Verificabile {
         if (saldo < 0) saldo /= 2;
     }
     
-    
+
 }
 
 /*
