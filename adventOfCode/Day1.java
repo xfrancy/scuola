@@ -18,6 +18,9 @@ public class Day1 {
     public Day1(String filePath) {
         file = new File(filePath);
 
+        this.volte = new ArrayList<>();
+        this.numeri = new ArrayList<>();
+        this.dati = new ArrayList<>();
         try {
             dati = leggiFile();
         } catch (FileNotFoundException e) {
@@ -26,7 +29,7 @@ public class Day1 {
     }
 
 
-    public void trovaMax(){
+    public void trovaVolte(){
         for (String s : dati) {
             int valore = Integer.parseInt(s);
             int idx = numeri.indexOf(valore);
@@ -39,11 +42,42 @@ public class Day1 {
                 volte.add(1);
             }
         }
-        numeri.forEach(p -> System.out.print(p));
-        System.out.println("");
-        volte.forEach(p -> System.out.print(p));
+   //    numeri.forEach(p -> System.out.print(p + " "));
+   //    System.out.println("");
+      // volte.forEach(p -> System.out.print(p+ " ") );
     }
 
+    public int[] trovaMax(){
+        trovaVolte();
+        int[] massimi = new int[3];
+
+        for (int i = 0; i < 3; i++) {
+            int max = 0;
+            int idxMax = 0;
+
+            for (int j = 0; j < volte.size(); j++) {
+                int num = volte.get(j);
+                if (num > max){
+                    max = num;
+                    idxMax = j;
+                }
+            }
+            volte.remove(idxMax);
+            volte.add(idxMax, 0);
+            massimi[i] = idxMax;
+        }
+        return massimi;
+    }
+
+    public void calcola(int[] n){
+        int prodotto = 1;
+
+        for (int i = 0; i < n.length; i++) {
+            prodotto = numeri.get(n[i]) * prodotto;
+        }
+
+        System.out.println(prodotto);
+    }
 
     public ArrayList<String> leggiFile() throws FileNotFoundException {
         ArrayList<String> dat = new ArrayList<>();
@@ -60,6 +94,8 @@ public class Day1 {
 
     public static void main(String[] args) {
         Day1 day1 = new Day1("adventOfCode/text.txt");
-        day1.trovaMax();
+
+        int[] d = day1.trovaMax();
+        day1.calcola(d);
     }
 }

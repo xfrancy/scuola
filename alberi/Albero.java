@@ -1,6 +1,7 @@
 package alberi;
 
 import liste.List;
+import liste.Queue;
 
 public class Albero<T> {
     private class NodoAlbero {
@@ -92,5 +93,48 @@ public class Albero<T> {
 
     public boolean cercaDFS(T dato){
         return cercaNodoDFS(dato) != null;
+    }
+
+    public List<T> estraiBFS(){
+        List<T> risultato = new List<>();
+        if (this.radice != null) {
+            Queue<NodoAlbero> aux = new Queue<>();
+            aux.enqueue(this.radice);
+            while (!aux.isEmpty()) {
+                NodoAlbero estratto = aux.dequeue();
+                risultato.add(estratto.getDato());
+                estratto.getFigli().forEach(f -> aux.enqueue(f));
+            }
+        }
+        return risultato;
+    }
+
+    private NodoAlbero ricercaBFS(T dato){
+        if (dato == null) throw new IllegalArgumentException();
+        if (this.radice == null) return null;
+        Queue<NodoAlbero> aux = new Queue<>();
+        aux.enqueue(this.radice);
+        while (!aux.isEmpty()) {
+            NodoAlbero estratto = aux.dequeue();
+            if (estratto.getDato().equals(dato)) return estratto;
+            estratto.getFigli().forEach(f -> aux.enqueue(f));
+        }
+        return null;
+    }
+
+    public boolean inserisciBFS(T nuovo, T padre){
+        if (nuovo == null) throw new IllegalArgumentException();
+        if (padre == null) {
+            NodoAlbero salvaRadice = this.radice;
+            this.radice = new NodoAlbero(nuovo);
+            this.radice.aggiungiFiglio(salvaRadice);
+            return true;
+        }
+        NodoAlbero nPadre = this.ricercaBFS(padre);
+        if (nPadre != null) {
+            nPadre.aggiungiFiglio(new NodoAlbero(nuovo));
+            return true;
+        }
+        return false;
     }
 }
