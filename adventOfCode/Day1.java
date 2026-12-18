@@ -42,9 +42,6 @@ public class Day1 {
                 volte.add(1);
             }
         }
-   //    numeri.forEach(p -> System.out.print(p + " "));
-   //    System.out.println("");
-      // volte.forEach(p -> System.out.print(p+ " ") );
     }
 
     public int[] trovaMax(){
@@ -52,8 +49,8 @@ public class Day1 {
         int[] massimi = new int[3];
 
         for (int i = 0; i < 3; i++) {
-            int max = 0;
-            int idxMax = 0;
+            int max = -1;
+            int idxMax = -1;
 
             for (int j = 0; j < volte.size(); j++) {
                 int num = volte.get(j);
@@ -67,6 +64,31 @@ public class Day1 {
             massimi[i] = idxMax;
         }
         return massimi;
+    }
+
+    public int[] trovaMin(){
+        trovaVolte();
+        int[] minimi = new int[3];
+
+        for (int i = 0; i < 3; i++) {
+            int min = Integer.MAX_VALUE;
+            int idxMin = -1;
+
+            for (int j = 0; j < volte.size(); j++) {
+                int num = volte.get(j);
+
+                if (num < min){
+                    min = num;
+                    idxMin = j;
+                }
+            }
+
+            volte.remove(idxMin);
+            volte.add(idxMin, Integer.MAX_VALUE);
+            minimi[i] = idxMin;
+        }
+
+        return minimi;
     }
 
     public void calcola(int[] n){
@@ -95,7 +117,7 @@ public class Day1 {
     public static void main(String[] args) {
         Day1 day1 = new Day1("adventOfCode/text.txt");
 
-        int[] d = day1.trovaMax();
+        int[] d = day1.trovaMin();
         day1.calcola(d);
     }
 }

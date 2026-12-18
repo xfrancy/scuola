@@ -102,6 +102,7 @@ public class BST<T extends Comparable<T>> {
     }
 
     public List<T> heapSort(){
+        List<T> risultato = new List<>();
         List<T> lista = toListBFS();
         int index = (lista.length() / 2) - 1;
 
@@ -109,33 +110,37 @@ public class BST<T extends Comparable<T>> {
             heapify(i, lista);
         }
 
-        lista.swap(0, lista.length() -1);
-
-        return lista;
+        while (!lista.isEmpty()){
+            lista.swap(0, lista.length() -1);
+            risultato.insert(lista.get(lista.length() -1), 0);
+            lista.remove(lista.length() -1);
+            heapify(0, lista);
+        }
+        return risultato;
     }
 
     public void heapify(int index , List<T> lista){
-        T e = lista.get(index);
         int idxSinistra = (index * 2) +1;
         int idxDestra = (index * 2 ) +2;
 
-        if (idxDestra > lista.length()) return;
+        if (idxDestra >= lista.length()) return;
 
+        T e = lista.get(index);
         T sx = lista.get(idxSinistra);
         T dx = lista.get(idxDestra);
 
         if (sx.compareTo(e) > 0 && sx.compareTo(dx) > 0){
             lista.swap(index, idxSinistra);
-                heapify(idxSinistra, lista);
+            heapify(idxSinistra, lista);
  
         }
         else if (dx.compareTo(e) > 0 && dx.compareTo(sx) > 0){
             lista.swap(index, idxDestra);
-                heapify(idxDestra, lista);
+            heapify(idxDestra, lista);
             
         }
     }
-
+    
    public static void main(String[] args) {
         BST<Integer> bst = new BST<>();
 
