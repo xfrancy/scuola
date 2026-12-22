@@ -123,10 +123,19 @@ public class BST<T extends Comparable<T>> {
         int idxSinistra = (index * 2) +1;
         int idxDestra = (index * 2 ) +2;
 
-        if (idxDestra >= lista.length()) return;
+        if (idxSinistra >= lista.length()) return;
 
         T e = lista.get(index);
         T sx = lista.get(idxSinistra);
+
+        if (idxDestra >= lista.length()) {
+            if (sx.compareTo(e) > 0) {
+                lista.swap(index, idxSinistra);
+                heapify(idxSinistra, lista);
+            }
+            return;
+        }
+
         T dx = lista.get(idxDestra);
 
         if (sx.compareTo(e) > 0 && sx.compareTo(dx) > 0){
@@ -141,6 +150,7 @@ public class BST<T extends Comparable<T>> {
         }
     }
     
+    
    public static void main(String[] args) {
         BST<Integer> bst = new BST<>();
 
@@ -151,6 +161,11 @@ public class BST<T extends Comparable<T>> {
         bst.inserisci(7);
         bst.inserisci(12);
         bst.inserisci(20);
+        bst.inserisci(3);
+        bst.inserisci(7);
+        bst.inserisci(1);
+        bst.inserisci(9);
+
 
         bst.heapSort().stampaLista();
    }

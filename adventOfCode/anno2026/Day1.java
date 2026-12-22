@@ -1,4 +1,4 @@
-package adventOfCode;
+package adventOfCode.anno2026;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -115,7 +115,7 @@ public class Day1 {
 
 
     public static void main(String[] args) {
-        Day1 day1 = new Day1("adventOfCode/text.txt");
+        Day1 day1 = new Day1("adventOfCode/anno2026/text.txt");
 
         int[] d = day1.trovaMin();
         day1.calcola(d);
